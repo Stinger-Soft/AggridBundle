@@ -155,7 +155,7 @@ class Grid implements GridInterface
         DependencyInjectionExtensionInterface $dependencyInjectionExtension,
         PaginatorInterface                    $paginator,
         ?Environment                          $twig,
-        array                                 $options = []
+        array                                 $options = [],
     ) {
         $this->twig = $twig;
         $this->paginator = $paginator;
@@ -1047,7 +1047,7 @@ class Grid implements GridInterface
         } else {
             $orders = [];
             // default order(s) !!
-            $defaultOrders = $this->options['default_orders'];
+            $defaultOrders = $this->options['default_orders'] ?? [];
             if (count($defaultOrders) > 0) {
                 foreach ($defaultOrders as $path => $direction) {
                     if (false === strpos($path, '.')) {

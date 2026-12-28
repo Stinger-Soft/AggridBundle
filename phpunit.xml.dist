@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="vendor/autoload.php"
+         cacheDirectory=".phpunit.cache"
+         colors="true"
+         failOnWarning="true"
+         failOnDeprecation="true">
+	<testsuites>
+		<testsuite name="Aggrid Bundle">
+			<directory>tests</directory>
+		</testsuite>
+	</testsuites>
+	<source ignoreIndirectDeprecations="true">
+		<include>
+			<directory>src</directory>
+		</include>
+	</source>
+	<php>
+		<env name="DOCTRINE_DEPRECATIONS" value="trigger"/>
+	</php>
+</phpunit>

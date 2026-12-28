@@ -457,9 +457,13 @@ class GridType extends AbstractGridType
             $sidebarResolver->setDefined('hiddenByDefault');
             $sidebarResolver->setAllowedValues('hiddenByDefault', [null, true]);
         };
-        $resolver->setDefault('sideBarOptions', static function (OptionsResolver $sidebarResolver) use ($addSideBarOptions) {
-            $addSideBarOptions($sidebarResolver);
-        });
+        // Symfony 7.3 deprecates nested options in setDefault(), older versions have no setOptions()
+        // @phpstan-ignore function.alreadyNarrowedType
+        if (method_exists($resolver, 'setOptions')) {
+            $resolver->setOptions('sideBarOptions', $addSideBarOptions);
+        } else {
+            $resolver->setDefault('sideBarOptions', $addSideBarOptions);
+        }
         $resolver->setAllowedTypes('sideBarOptions', 'array');
         $resolver->setNormalizer('sideBarOptions', static function (Options $options, $valueToNormalize) use ($addSideBarOptions) {
             $sidebarResolver = new OptionsResolver();

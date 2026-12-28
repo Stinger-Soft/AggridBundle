@@ -84,7 +84,7 @@ class NumberFormatterColumnType extends AbstractColumnType
                         NumberFormatter::PATTERN_DECIMAL,
                         'NumberFormatter::PATTERN_DECIMAL',
                         NumberFormatter::PATTERN_RULEBASED,
-                        'NumberFormatter::PATTERN_RULEBASED'
+                        'NumberFormatter::PATTERN_RULEBASED',
                     ));
                 }
             }
@@ -102,7 +102,7 @@ class NumberFormatterColumnType extends AbstractColumnType
                 throw new InvalidOptionsException(sprintf(
                     'When using "number_formatter_style" with a value of %d ("%s"), you must provide a value for the "number_formatter_currency" option!',
                     NumberFormatter::CURRENCY,
-                    'NumberFormatter::CURRENCY'
+                    'NumberFormatter::CURRENCY',
                 ));
             }
             return $valueToNormalize;

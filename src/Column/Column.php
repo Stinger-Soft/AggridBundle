@@ -171,7 +171,7 @@ class Column implements ColumnInterface
         array $columnTypeOptions = [],
         array $gridOption = [],
         $dataSource = null,
-        ?ColumnInterface $parent = null
+        ?ColumnInterface $parent = null,
     ) {
         $this->children = new ArrayCollection();
         $this->columnType = $columnType;
@@ -546,7 +546,7 @@ class Column implements ColumnInterface
                 $this->columnOptions['filter_options'],
                 $this->columnOptions,
                 $this->gridOptions,
-                $this->dataSource
+                $this->dataSource,
             );
         }
     }

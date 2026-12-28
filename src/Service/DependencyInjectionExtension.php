@@ -54,7 +54,7 @@ class DependencyInjectionExtension implements DependencyInjectionExtensionInterf
         ContainerInterface $typeContainer,
         array $gridTypeExtensions,
         array $columnTypeExtensions,
-        array $filterTypeExtensions
+        array $filterTypeExtensions,
     ) {
         $this->typeContainer = $typeContainer;
         $this->gridTypeExtensions = $gridTypeExtensions;

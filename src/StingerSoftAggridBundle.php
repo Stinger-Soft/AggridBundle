@@ -67,8 +67,8 @@ class StingerSoftAggridBundle extends Bundle
                 self::FILTER_TYPE_SERVICE_TAG,
                 self::GRID_TYPE_EXTENSION_SERVICE_TAG,
                 self::COLUMN_TYPE_EXTENSION_SERVICE_TAG,
-                self::FILTER_TYPE_EXTENSION_SERVICE_TAG
-            )
+                self::FILTER_TYPE_EXTENSION_SERVICE_TAG,
+            ),
         );
     }
 }

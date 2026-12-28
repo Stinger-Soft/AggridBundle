@@ -55,7 +55,7 @@ class GridCompilerPass implements CompilerPassInterface
         string $filterTypeTag = StingerSoftAggridBundle::FILTER_TYPE_SERVICE_TAG,
         string $gridTypeExtensionTag = StingerSoftAggridBundle::GRID_TYPE_EXTENSION_SERVICE_TAG,
         string $columnTypeExtensionTag = StingerSoftAggridBundle::COLUMN_TYPE_EXTENSION_SERVICE_TAG,
-        string $filterTypeExtensionTag = StingerSoftAggridBundle::FILTER_TYPE_EXTENSION_SERVICE_TAG
+        string $filterTypeExtensionTag = StingerSoftAggridBundle::FILTER_TYPE_EXTENSION_SERVICE_TAG,
     ) {
         $this->gridExtensionService = $gridExtensionService;
         $this->gridTypeTag = $gridTypeTag;

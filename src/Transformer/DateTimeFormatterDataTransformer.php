@@ -79,7 +79,7 @@ class DateTimeFormatterDataTransformer implements DataTransformerInterface
                     self::FORMAT_VALUES[$options['time_format']],
                     $timezone,
                     'gregorian' === $options['calendar'] ? IntlDateFormatter::GREGORIAN : IntlDateFormatter::TRADITIONAL,
-                    $options['format']
+                    $options['format'],
                 );
             } else {
                 $formatter = IntlDateFormatter::create(
@@ -87,7 +87,7 @@ class DateTimeFormatterDataTransformer implements DataTransformerInterface
                     self::FORMAT_VALUES[$options['date_format']],
                     self::FORMAT_VALUES[$options['time_format']],
                     $timezone,
-                    'gregorian' === $options['calendar'] ? IntlDateFormatter::GREGORIAN : IntlDateFormatter::TRADITIONAL
+                    'gregorian' === $options['calendar'] ? IntlDateFormatter::GREGORIAN : IntlDateFormatter::TRADITIONAL,
                 );
             }
             return $formatter->format($timestamp);

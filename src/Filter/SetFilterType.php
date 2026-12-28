@@ -112,7 +112,7 @@ class SetFilterType extends AbstractFilterType
                 if (count($nonNullValues) > 0) {
                     $expr = $queryBuilder->expr()->orX(
                         $queryBuilder->expr()->in($queryPath, $parameterBindingName),
-                        $queryBuilder->expr()->isNull($queryPath)
+                        $queryBuilder->expr()->isNull($queryPath),
                     );
                     $queryBuilder->setParameter($parameterBindingName, $nonNullValues);
                 } else {

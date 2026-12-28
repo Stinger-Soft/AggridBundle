@@ -117,7 +117,7 @@ class Filter implements FilterInterface
         array $columnOptions = [],
         array $gridOptions = [],
         $dataSource = null,
-        ?FilterInterface $parent = null
+        ?FilterInterface $parent = null,
     ) {
         $this->dependencyInjectionExtension = $dependencyInjectionExtension;
         $this->columnOptions = $columnOptions;

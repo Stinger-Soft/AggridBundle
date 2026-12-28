@@ -27,7 +27,7 @@ abstract class SideBarHelper
         bool $suppressSideButtons = false,
         bool $suppressColumnFilter = false,
         bool $suppressColumnSelectAll = false,
-        bool $suppressColumnExpandAll = false
+        bool $suppressColumnExpandAll = false,
     ): array {
         $toolPanelParams = [
             'suppressRowGroups'       => $suppressRowGroups,

@@ -33,7 +33,7 @@ class OrderedConfigurationException extends InvalidArgumentException
         return new self(sprintf(
             'The column ordering cannot be resolved due to conflict in %s positions (%s).',
             $position,
-            implode(' => ', self::decorateValues($stack))
+            implode(' => ', self::decorateValues($stack)),
         ));
     }
 
@@ -55,7 +55,7 @@ class OrderedConfigurationException extends InvalidArgumentException
             self::decorateValue($name),
             $position,
             $decoratedDiffered,
-            $decoratedDiffered
+            $decoratedDiffered,
         ));
     }
 
@@ -73,7 +73,7 @@ class OrderedConfigurationException extends InvalidArgumentException
         return new self(sprintf(
             'The %s column uses position as string which can only be "first" or "last" (current: %s).',
             self::decorateValue($name),
-            self::decorateValue($position)
+            self::decorateValue($position),
         ));
     }
 
@@ -90,7 +90,7 @@ class OrderedConfigurationException extends InvalidArgumentException
         return new self(sprintf(
             'The %s uses position as array or you must define the "before" or "after" option (current: %s).',
             self::decorateValue($name),
-            implode(', ', self::decorateValues(array_keys($position)))
+            implode(', ', self::decorateValues(array_keys($position))),
         ));
     }
 
@@ -107,7 +107,7 @@ class OrderedConfigurationException extends InvalidArgumentException
         return new self(sprintf(
             'The ordering does not support symmetrical before/after option (%s <=> %s).',
             self::decorateValue($name),
-            self::decorateValue($symmetric)
+            self::decorateValue($symmetric),
         ));
     }
 

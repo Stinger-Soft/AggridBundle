@@ -65,7 +65,7 @@
      */
     StingerSoftAggrid.Renderer.StripHtmlRenderer = function (params) {
         var displayValue = StingerSoftAggrid.getDisplayValueFromParams(params);
-        return displayValue ? jQuery("<div/>").html(displayValue).text() : '';
+        return displayValue ? new DOMParser().parseFromString(String(displayValue), 'text/html').body.textContent : '';
     };
 
     StingerSoftAggrid.Renderer.KeyValueMappingRenderer = function (rendererParams) {

@@ -21,7 +21,7 @@ use StingerSoft\AggridBundle\Column\ColumnInterface;
  *
  * @see StringColumnType the column type that uses this formatter.
  */
-class Nl2BrStringDataTransformer implements DataTransformerInterface {
+class Nl2BrStringDataTransformer implements HtmlDataTransformerInterface {
 
 	/**
 	 * @inheritDoc
@@ -29,7 +29,7 @@ class Nl2BrStringDataTransformer implements DataTransformerInterface {
 	public function transform(ColumnInterface $column, $item, $value) {
 		$options = $column->getColumnOptions();
 		if(isset($options['nl2br']) && $value !== null) {
-			return nl2br($value);
+			return nl2br($options['html_value'] ? (string)$value : htmlspecialchars((string)$value));
 		}
 		return $value;
 	}

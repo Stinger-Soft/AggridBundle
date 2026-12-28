@@ -236,6 +236,11 @@ class ColumnType extends AbstractColumnType {
             }
             return false;
         });
+        // The value is trusted HTML: it is not escaped, when it is put into a link, abridged or gets its line breaks converted.
+        // Never set this for values containing user input.
+        $resolver->setDefault('html_value', false);
+        $resolver->setAllowedTypes('html_value', 'bool');
+
         $resolver->setDefault('route', null);
         $resolver->setAllowedTypes('route', [
             'string',

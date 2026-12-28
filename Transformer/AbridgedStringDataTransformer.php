@@ -20,7 +20,9 @@ use Twig\Error\LoaderError;
 use Twig\Error\RuntimeError;
 use Twig\Error\SyntaxError;
 
-class AbridgedStringDataTransformer implements DataTransformerInterface {
+use function Symfony\Component\String\u;
+
+class AbridgedStringDataTransformer implements HtmlDataTransformerInterface {
 
 	use ColumnTrait;
 
@@ -55,21 +57,38 @@ class AbridgedStringDataTransformer implements DataTransformerInterface {
 			$value = '';
 		}
 
-		//$value = $value ?: $this->getDelegateValueOrScalar('empty_value', $item, $path, $options);
+		$max = $this->getDelegateValueOrScalar('max', $item, $path, $options);
+		$wrap = $this->getDelegateValueOrScalar('wrap', $item, $path, $options);
+		$tooltipMax = $this->getDelegateValueOrScalar('tooltipMax', $item, $path, $options);
+		$tooltipWrap = $this->getDelegateValueOrScalar('tooltip_wrap', $item, $path, $options);
+
+		$value = (string) $value;
+		//If newline should be replaced by spaces, abridge
+		$text = isset($options['nl2space']) ? trim(preg_replace('/(\r\n|\r|\n|\t|\s+)+/', ' ', $value)) : $value;
+		$tooltip = $abridged = null;
+		// -1 is the default of all of these options: no limit, or the same as "max"
+		if ($max != -1 && $value !== '' && mb_strlen($value) > $max) {
+			$wrap = $wrap === -1 ? $max : $wrap;
+			$tooltipMax = $tooltipMax === -1 ? $max : $tooltipMax;
+			$tooltipWrap = $tooltipWrap === -1 ? $max : $tooltipWrap;
+
+			$text = $wrap ? u($text)->wordwrap((int) $wrap)->toString() : $text;
+			$abridged = u($text)->truncate((int) $max)->toString();
+			$tooltip = $tooltipMax > 0 ? u($value)->truncate((int) $tooltipMax)->toString() : $value;
+			$tooltip = $tooltipWrap ? u($value)->wordwrap((int) $tooltipWrap)->toString() : $tooltip;
+		}
+
 		return $this->environment->render('@StingerSoftAggrid/Column/abridged_string.html.twig', [
-			'item'          => $item,
-			'path'          => $path,
-			'max'           => $this->getDelegateValueOrScalar('max', $item, $path, $options),
-			'wrap'          => $this->getDelegateValueOrScalar('wrap', $item, $path, $options),
-			'tooltipMax'    => $this->getDelegateValueOrScalar('tooltipMax', $item, $path, $options),
-			'value'         => $value,
-			'container'     => $this->getDelegateValueOrScalar('container', $item, $path, $options),
-			'tooltipWrap'   => $this->getDelegateValueOrScalar('tooltip_wrap', $item, $path, $options),
-			'fullscreen'    => $this->getDelegateValueOrScalar('fullscreen', $item, $path, $options),
-			'nl2space'      => $options['nl2space'],
-			'nl2br'         => $options['nl2br'],
-			//If newline should be replaced by spaces, abridge
-			'valueCleansed' => isset($options['nl2space']) ? trim(preg_replace('/(\r\n|\r|\n|\t|\s+)+/', ' ', $value)) : $value,
+			'item'       => $item,
+			'path'       => $path,
+			'value'      => $value,
+			'text'       => $text,
+			'abridged'   => $abridged,
+			'tooltip'    => $tooltip,
+			'container'  => $this->getDelegateValueOrScalar('container', $item, $path, $options),
+			'fullscreen' => $this->getDelegateValueOrScalar('fullscreen', $item, $path, $options),
+			'nl2br'      => $options['nl2br'],
+			'html'       => $options['html_value'],
 		]);
 	}
 }

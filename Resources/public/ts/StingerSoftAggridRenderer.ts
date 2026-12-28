@@ -76,7 +76,7 @@ StingerSoftAggridRenderer.registerRenderer('NullValueRenderer', NullValueRendere
  */
 export function StripHtmlRenderer(params) {
     var displayValue = StingerSoftAggrid.getDisplayValueFromParams(params);
-    return displayValue ? jQuery("<div/>").html(displayValue).text() : '';
+    return displayValue ? new DOMParser().parseFromString(String(displayValue), 'text/html').body.textContent : '';
 }
 
 StingerSoftAggridRenderer.registerRenderer('StripHtmlRenderer', StripHtmlRenderer);

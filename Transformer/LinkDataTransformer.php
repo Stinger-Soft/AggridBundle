@@ -39,8 +39,11 @@ use Symfony\Component\Routing\RouterInterface;
  *
  * <p>Additionally, a key <code>attr</code> may be existent containing additional <code>key => value</code> pairs which
  * will be used as attributes for the generate a HTML tag, such as <code>title</code>, <code>data-target<code> etc.
+ *
+ * <p>The URL, the attributes and the value are escaped. The value is kept as it is, if the <code>html_value</code> option is set or
+ * if a transformer before this one has already created HTML, see {@link HtmlDataTransformerInterface}.
  */
-class LinkDataTransformer implements DataTransformerInterface {
+class LinkDataTransformer implements HtmlDataTransformerInterface {
 
 	/**
 	 * @var RouterInterface the router used for generating URLs from routes
@@ -76,13 +79,32 @@ class LinkDataTransformer implements DataTransformerInterface {
 				$url = $this->router->generate($url['route'], $url['route_params'], UrlGeneratorInterface::ABSOLUTE_PATH);
 			}
 			$attributes = array_map(static function ($value, $key) {
-				return $key . '="' . $value . '"';
+				return $key . '="' . htmlspecialchars((string)$value) . '"';
 			}, array_values($tmpAttributes), array_keys($tmpAttributes));
 
 			$attributes = implode(' ', $attributes);
-			$value = '<a href="' . $url . '" ' . $attributes . '>' . $value . '</a>';
+			$text = $this->isHtml($column) ? (string)$value : htmlspecialchars((string)$value);
+			$value = '<a href="' . htmlspecialchars((string)$url) . '" ' . $attributes . '>' . $text . '</a>';
 		}
 		return $value;
+	}
+
+	/**
+	 * @return bool whether the value of the column is already HTML when it reaches this transformer
+	 */
+	private function isHtml(ColumnInterface $column): bool {
+		if ($column->getColumnOptions()['html_value']) {
+			return true;
+		}
+		foreach ($column->getDataTransformers() as $transformer) {
+			if ($transformer === $this) {
+				return false;
+			}
+			if ($transformer instanceof HtmlDataTransformerInterface) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 }

@@ -20,7 +20,7 @@ use Twig\Error\LoaderError;
 use Twig\Error\RuntimeError;
 use Twig\Error\SyntaxError;
 
-class TwigDataTransformer implements DataTransformerInterface {
+class TwigDataTransformer implements HtmlDataTransformerInterface {
 
 	use TemplatingTrait;
 

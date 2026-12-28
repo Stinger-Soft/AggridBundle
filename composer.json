@@ -6,7 +6,7 @@
 		"Grid",
 		"Table"
 	],
-	"homepage": "http://www.stinger-soft.net",
+	"homepage": "https://www.stinger-soft.net",
 	"authors": [
 		{
 			"name": "Oliver Kotte",
@@ -21,57 +21,58 @@
 	],
 	"autoload": {
 		"psr-4": {
-			"StingerSoft\\AggridBundle\\": ""
-		},
-		"exclude-from-classmap": [
-			"/Tests/"
-		]
+			"StingerSoft\\AggridBundle\\": "src/"
+		}
+	},
+	"autoload-dev": {
+		"psr-4": {
+			"StingerSoft\\AggridBundle\\Tests\\": "tests/"
+		}
 	},
 	"license": "Apache-2.0",
 	"require": {
-		"php": "^8.1",
+		"php": "^8.2",
 		"ext-json": "*",
-		"knplabs/knp-components": "^3.0||^4.0||^5.0",
-		"stinger-soft/php-commons": "^1.0.0",
-		"symfony/framework-bundle": "^5.4||^6.4",
-		"symfony/property-access": "^5.4||^6.4",
-		"symfony/console": "^5.4||^6.4",
-		"symfony/form": "^5.4||^6.4",
-		"twig/twig": "^2||^3.0"
-	},
-	"suggest": {
-		"npm-asset/ag-grid-enterprise": "Enterprise edition to support set filter etc."
-	},
-	"conflict": {
-	  "npm-asset/ag-grid-enterprise": "21.2.0"
+		"doctrine/collections": "^2.2||^3.0",
+		"knplabs/knp-components": "^4.4||^5.0",
+		"psr/container": "^1.1||^2.0",
+		"psr/log": "^2.0||^3.0",
+		"stinger-soft/php-commons": "^1.0",
+		"symfony/config": "^6.4||^7.4",
+		"symfony/dependency-injection": "^6.4||^7.4",
+		"symfony/form": "^6.4||^7.4",
+		"symfony/framework-bundle": "^6.4||^7.4",
+		"symfony/http-foundation": "^6.4||^7.4",
+		"symfony/http-kernel": "^6.4||^7.4",
+		"symfony/options-resolver": "^6.4||^7.4",
+		"symfony/property-access": "^6.4||^7.4",
+		"symfony/service-contracts": "^3.0",
+		"symfony/string": "^6.4||^7.4",
+		"symfony/translation-contracts": "^3.0",
+		"symfony/twig-bundle": "^6.4||^7.4",
+		"symfony/yaml": "^6.4||^7.4",
+		"twig/twig": "^3.0"
 	},
 	"require-dev": {
-		"foxy/foxy":"^1.0.0",
-		"php-coveralls/php-coveralls": "^2.1.0",
-		"doctrine/orm": "^3",
-		"doctrine/common": "^3",
-		"symfony/validator": "^6.4",
-		"symfony/phpunit-bridge": "^6.4",
-		"symfony/test-pack": "*"
+		"ext-pdo_sqlite": "*",
+		"doctrine/doctrine-bundle": "^2.18||^3.0",
+		"doctrine/orm": "^3.4",
+		"knplabs/knp-paginator-bundle": "^6.0",
+		"php-cs-fixer/shim": "^3.94",
+		"phpstan/phpstan": "^2.1",
+		"phpunit/phpunit": "^11.5.50",
+		"symfony/asset": "^6.4||^7.4",
+		"symfony/translation": "^6.4||^7.4",
+		"symfony/var-exporter": "^6.4||^7.4"
 	},
-	"repositories": [
-		{
-			"type": "composer",
-			"url": "https://asset-packagist.org"
-		}
-	],
-	"minimum-stability": "dev",
-	"prefer-stable": true,
+	"suggest": {
+		"doctrine/orm": "To fill grids from a query builder",
+		"knplabs/knp-paginator-bundle": "Provides the paginator service the grids need"
+	},
 	"extra": {
-		"foxy": true,
 		"branch-alias": {
 			"dev-master": "3.0.x-dev",
 			"dev-develop": "4.0.x-dev"
-		}
-	},
-	"config": {
-		"allow-plugins": {
-			"foxy/foxy": true
 		}
 	}
 }

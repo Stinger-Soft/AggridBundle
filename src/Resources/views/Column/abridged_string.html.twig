@@ -1,22 +1,24 @@
 {%- apply spaceless -%}
-	{% if tooltipWrap == -1 %}{% set tooltipWrap = max %}{% endif %}
-	{% if tooltipMax == -1 %}{% set tooltipMax = max %}{% endif %}
-	{% if max != -1 and value and value|length > max %}
-		{% if wrap == -1 %}{% set wrap = max %}{% endif %}
-		{% set originalValue = wrap ? valueCleansed|u.wordwrap(wrap) : valueCleansed %}
-		{% set tooltipValue = tooltipMax > 0 and value|length > tooltipMax ? value|u.truncate(tooltipMax) : value %}
-		{% set tooltipValue = tooltipWrap ? value|u.wordwrap(tooltipWrap) : tooltipValue %}
+	{# "text", "abridged" and "tooltip" are plain text, unless the option "html_value" is set #}
+	{% if not html %}
+		{% set text = text|e('html') %}
+	{% endif %}
+	{% if abridged is not null %}
+		{% set abridged = html ? abridged : abridged|e('html') %}
+		{# the tooltip is HTML itself, so it is escaped once for the tooltip and once for the attribute #}
+		{% set tooltip = html ? tooltip|striptags('<br>') : tooltip|e('html') %}
+		{% if nl2br %}{% set tooltip = tooltip|raw|nl2br %}{% endif %}
 		<div class="abridgedStringCell {% if fullscreen %}normalscreen{% endif %}"
-			 title="{{ nl2br ? tooltipValue|striptags('<br />'|nl2br|raw) : tooltipValue|raw }}"
+			 title="{{ tooltip|e('html_attr') }}"
 			 data-toggle="tooltip" data-html="true" data-container="{{ container }}">
-			{{ originalValue|u.truncate(max)|raw }}
+			{{ abridged|raw }}
 		</div>
 		{% if fullscreen %}
 			<div class="abridgedStringCell fullscreen">
-				{{ nl2br ? originalValue|nl2br|raw : originalValue|raw }}
+				{{ nl2br ? text|raw|nl2br|raw : text|raw }}
 			</div>
 		{% endif %}
 	{% else %}
-		{{ nl2br ? valueCleansed|nl2br|raw : valueCleansed|raw }}
+		{{ nl2br ? text|raw|nl2br|raw : text|raw }}
 	{% endif %}
 {%- endapply -%}

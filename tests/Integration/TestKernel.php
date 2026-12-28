@@ -56,7 +56,7 @@ class TestKernel extends Kernel
         $container->register('logger', NullLogger::class);
         // Nothing uses the service here, it would be removed
         $container->setAlias('test.grid_service', GridServiceInterface::class)->setPublic(true);
-        $container->loadFromExtension('twig', ['strict_variables' => true]);
+        $container->loadFromExtension('twig', ['strict_variables' => true, 'paths' => [dirname(__DIR__) . '/Fixtures/templates' => 'test']]);
         $orm = [
             'mappings' => ['Fixtures' => [
                 'type'   => 'attribute',
@@ -78,7 +78,10 @@ class TestKernel extends Kernel
         $container->loadFromExtension('stinger_soft_aggrid', ['licenseKey' => 'test-license']);
     }
 
-    protected function configureRoutes(RoutingConfigurator $routes): void {}
+    protected function configureRoutes(RoutingConfigurator $routes): void
+    {
+        $routes->add('beers', '/beers');
+    }
 
     public function getProjectDir(): string
     {

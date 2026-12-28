@@ -84,7 +84,8 @@ StingerSoftAggridRenderer.registerRenderer('NullValueRenderer', NullValueRendere
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function StripHtmlRenderer(params: any): string {
     const displayValue = StingerSoftAggrid.getDisplayValueFromParams(params);
-    return displayValue ? jQuery("<div/>").html(displayValue).text() : '';
+    // DOMParser creates an inert document: scripts, event handlers and images in the value are not executed or loaded
+    return displayValue ? new DOMParser().parseFromString(String(displayValue), 'text/html').body.textContent ?? '' : '';
 }
 
 StingerSoftAggridRenderer.registerRenderer('StripHtmlRenderer', StripHtmlRenderer);

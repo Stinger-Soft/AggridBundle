@@ -57,7 +57,14 @@ export class RawHtmlRenderer implements ICellRendererComp {
         const template = document.createElement('template');
         displayValue = displayValue.trim(); // Never return a text node of whitespace as the result
         template.innerHTML = displayValue;
-        this.eGui = template.content.firstChild as HTMLElement;
+        if (template.content.childNodes.length > 1) {
+            // ag-grid takes one element: without a wrapper everything after the first one, such as further buttons, is lost
+            this.eGui = document.createElement('span');
+            this.eGui.style.display = 'contents';
+            this.eGui.append(template.content);
+        } else {
+            this.eGui = template.content.firstChild as HTMLElement;
+        }
     }
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any

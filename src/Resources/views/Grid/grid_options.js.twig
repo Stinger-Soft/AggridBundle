@@ -134,7 +134,7 @@
 		{% if grid.vars.dataMode == constant('\\StingerSoft\\AggridBundle\\Grid\\GridType::DATA_MODE_INLINE') %}
 			{% if grid.vars.autoResizeColumns is defined and grid.vars.autoResizeColumns is not same as(false) %}
 				{% if grid.vars.autoResizeColumns == constant('\\StingerSoft\\AggridBundle\\Grid\\GridType::COLUMN_AUTO_SIZE_TO_FIT') %}
-					{{ varAggrid }}.getGridApi().sizeColumnsToFit();
+					{{ varAggrid }}.api.sizeColumnsToFit();
 				{% elseif grid.vars.autoResizeColumns == constant('\\StingerSoft\\AggridBundle\\Grid\\GridType::COLUMN_AUTO_SIZE_ALL') %}
 					{{ varAggrid }}.autoSizeColumns();
 				{% endif %}
@@ -154,7 +154,7 @@
 		{% if grid.vars.autoResizeColumns is defined and grid.vars.autoResizeColumns is not same as(false) %}
 	, onFirstDataRendered: function() {
 		{% if grid.vars.autoResizeColumns == constant('\\StingerSoft\\AggridBundle\\Grid\\GridType::COLUMN_AUTO_SIZE_TO_FIT') %}
-			{{ varAggrid }}.getGridApi().sizeColumnsToFit();
+			{{ varAggrid }}.api.sizeColumnsToFit();
 		{% elseif grid.vars.autoResizeColumns == constant('\\StingerSoft\\AggridBundle\\Grid\\GridType::COLUMN_AUTO_SIZE_ALL') %}
 			{% if grid.vars.dataMode == constant('\\StingerSoft\\AggridBundle\\Grid\\GridType::DATA_MODE_AJAX') %}
 				{{ varAggrid }}.autoSizeColumns();

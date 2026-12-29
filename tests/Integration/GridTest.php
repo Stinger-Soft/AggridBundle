@@ -97,6 +97,17 @@ class GridTest extends TestCase
         self::assertStringContainsString('Hemelinger', $html);
     }
 
+    public function testColumnsFillTheGrid(): void
+    {
+        $this->container->get('request_stack')->push(new Request());
+        $grid = $this->container->get('test.grid_service')->createGrid(BeerGridType::class, self::createBeers(), ['autoResizeColumns' => GridType::COLUMN_AUTO_SIZE_TO_FIT]);
+        $html = $this->container->get('twig')->createTemplate('{{ aggrid_grid_render(grid) }}')->render(['grid' => $grid->createView()]);
+
+        // "api" is the property of the class StingerSoftAggrid
+        self::assertStringContainsString('.api.sizeColumnsToFit()', $html);
+        self::assertStringNotContainsString('getGridApi', $html);
+    }
+
     /**
      * @return iterable<string, array{array<string, mixed>, string[]}>
      */

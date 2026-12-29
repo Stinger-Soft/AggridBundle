@@ -255,7 +255,7 @@ export class GridComponent extends React.Component<IProps, IState> {
                                                    stingerAggrid?.resetFilter();
                                                }}
                                                title={this.translator.trans('stingersoft_aggrid.clearFilter', {}, 'StingerSoftAggridBundle')}>
-                                                <i className="far fa-fw fa-trash"></i>
+                                                <i className="far fa-fw fa-filter-slash"></i>
                                             </a>
                                         }
                                     </div>

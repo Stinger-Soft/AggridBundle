@@ -15,7 +15,7 @@ import type {GridConfiguration} from "./GridConfiguration";
 import {StingerSoftAggridRenderer} from "./StingerSoftAggridRenderer";
 import {StingerSoftAggridValueGetter} from "./StingerSoftAggridValueGetter";
 import {StingerSoftAggridFormatter} from "./StingerSoftAggridFormatter";
-import {StingerSoftAggridComparator} from "./StingerSoftAggridComparator";
+import {DateFilterComparator, StingerSoftAggridComparator} from "./StingerSoftAggridComparator";
 import {StingerSoftAggridFilter} from "./StingerSoftAggridFilter";
 import {StingerSoftAggridEditor} from "./StingerSoftAggridEditor";
 import {StingerSoftAggridStyler} from "./StingerSoftAggridStyler";
@@ -569,6 +569,9 @@ export class StingerSoftAggrid {
             delete column.valueFormatterParams;
         }
 
+        if (column.filter === 'agDateColumnFilter') {
+            column.filterParams = {comparator: DateFilterComparator, ...column.filterParams};
+        }
         if (column.hasOwnProperty('filterParams')) {
             if (column.filterParams?.hasOwnProperty('cellRenderer')) {
                 column.filterParams.cellRenderer = StingerSoftAggrid.Renderer.getRenderer(column.filterParams.cellRenderer, column.filterParams.cellRendererParams || {});

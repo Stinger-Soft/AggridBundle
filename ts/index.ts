@@ -22,7 +22,7 @@ export { StingerSoftAggridTextFormatter, CellRendererTextFormatter, NullValueTex
 export { StingerSoftAggridValueGetter, ParamsDataGetter, DisplayValueGetter, ValueGetter, PercentageValueGetter } from './utils/StingerSoftAggridValueGetter';
 
 // Comparators
-export { StingerSoftAggridComparator, DefaultComparator, ValueComparator, DisplayValueComparator, DateComparator, NoopComparator } from './utils/StingerSoftAggridComparator';
+export { StingerSoftAggridComparator, DefaultComparator, ValueComparator, DisplayValueComparator, DateComparator, DateFilterComparator, NoopComparator } from './utils/StingerSoftAggridComparator';
 
 // Filters
 export { StingerSoftAggridFilter, UserFilter } from './utils/StingerSoftAggridFilter';
